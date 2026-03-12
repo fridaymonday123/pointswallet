@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Credit Cards — PointsWallet{% endblock %}
+{% block content %}
+<h1>Canadian Credit Cards</h1>
+
+{% for issuer in issuers %}
+<h2>{{ issuer.name }} ({{ issuer.cards|length }})</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Card Name</th>
+            <th>Network</th>
+            <th style="text-align:right">Annual Fee</th>
+            <th>Earns</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for c in issuer.cards|sort(attribute='display_order') %}
+        <tr>
+            <td>{{ c.card_name }}</td>
+            <td>{{ c.network or '—' }}</td>
+            <td style="text-align:right">{{ "$%.0f"|format(c.annual_fee) if c.annual_fee is not none else '—' }}</td>
+            <td>
+                {% for link in c.program_links %}
+                    {{ link.program.name }}{% if not loop.last %}, {% endif %}
+                {% else %}
+                    —
+                {% endfor %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endfor %}
+{% endblock %}

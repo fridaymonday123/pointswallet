@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}My Wallet — PointsWallet{% endblock %}
+{% block content %}
+<h1>My Wallet</h1>
+
+<div class="card">
+    <h2 style="margin-top:0">Update Balance</h2>
+    <form action="/wallet/update" method="post" class="inline">
+        <select name="program_id" required>
+            <option value="">Select program...</option>
+            {% for p in programs %}
+            <option value="{{ p.id }}">{{ p.name }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="balance" step="1" placeholder="Points balance" required>
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+{% if balances %}
+<table>
+    <thead>
+        <tr>
+            <th>Program</th>
+            <th>Category</th>
+            <th style="text-align:right">Balance</th>
+            <th style="text-align:right">Est. Value</th>
+            <th>Last Updated</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for b in balances|sort(attribute='program.name') %}
+        <tr>
+            <td>{{ b.program.name }}</td>
+            <td>
+                {% if b.program.category %}
+                <span class="badge badge-{{ b.program.category.name|lower }}">{{ b.program.category.name }}</span>
+                {% endif %}
+            </td>
+            <td style="text-align:right">{{ "{:,.0f}".format(b.balance or 0) }}</td>
+            <td style="text-align:right">${{ "%.2f"|format((b.balance or 0) * (b.program.estimated_cpp or 0) / 100) }}</td>
+            <td>{{ b.last_updated.strftime('%Y-%m-%d') if b.last_updated else '—' }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty">
+    <p>No points tracked yet. Use the form above to add your first balance.</p>
+</div>
+{% endif %}
+{% endblock %}

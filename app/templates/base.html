@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PointsWallet{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav>
+        <span class="brand">PointsWallet</span>
+        <a href="/">Dashboard</a>
+        <a href="/programs">Programs</a>
+        <a href="/cards">Credit Cards</a>
+        <a href="/wallet">My Wallet</a>
+        <a href="/history">History</a>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Loyalty Programs — PointsWallet{% endblock %}
+{% block content %}
+<h1>Canadian Loyalty Programs</h1>
+
+{% for cat in categories %}
+<h2>{{ cat.name }} ({{ cat.programs|length }})</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Program</th>
+            <th>Point Currency</th>
+            <th style="text-align:right">Est. Value (cpp)</th>
+            <th>Website</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in cat.programs|sort(attribute='display_order') %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.currency_name or '—' }}</td>
+            <td style="text-align:right">{{ "%.2f¢"|format(p.estimated_cpp) if p.estimated_cpp else '—' }}</td>
+            <td>{% if p.website %}<a href="{{ p.website }}" target="_blank">Link</a>{% else %}—{% endif %}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endfor %}
+{% endblock %}

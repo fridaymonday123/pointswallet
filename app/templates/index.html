@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — PointsWallet{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="stat-cards">
+    <div class="stat-card">
+        <div class="label">Programs Tracked</div>
+        <div class="value">{{ balances|length }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Estimated Total Value</div>
+        <div class="value">${{ "%.2f"|format(total_value) }} CAD</div>
+    </div>
+</div>
+
+{% if balances %}
+<table>
+    <thead>
+        <tr>
+            <th>Program</th>
+            <th>Category</th>
+            <th style="text-align:right">Balance</th>
+            <th style="text-align:right">Est. Value</th>
+            <th>Last Updated</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for b in balances|sort(attribute='program.name') %}
+        <tr>
+            <td>{{ b.program.name }}</td>
+            <td>
+                {% if b.program.category %}
+                <span class="badge badge-{{ b.program.category.name|lower }}">{{ b.program.category.name }}</span>
+                {% endif %}
+            </td>
+            <td style="text-align:right">{{ "{:,.0f}".format(b.balance or 0) }}</td>
+            <td style="text-align:right">${{ "%.2f"|format((b.balance or 0) * (b.program.estimated_cpp or 0) / 100) }}</td>
+            <td>{{ b.last_updated.strftime('%Y-%m-%d') if b.last_updated else '—' }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty">
+    <p>No points tracked yet. Go to <a href="/wallet">My Wallet</a> to add your first balance.</p>
+</div>
+{% endif %}
+{% endblock %}
